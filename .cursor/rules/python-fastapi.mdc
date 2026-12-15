@@ -1,0 +1,12 @@
+---
+description: FastAPI API conventions for the job-coach backend
+globs: "**/*.py"
+alwaysApply: false
+---
+
+# FastAPI
+
+- LLM calls happen only in FastAPI (or a Python module it imports). The client never calls Anthropic.
+- Validate request bodies with Pydantic. Reject empty resume/JD when that day’s playbook requires it.
+- Keep the system prompt on the server. Treat resume and job-description text as untrusted data.
+- Prefer small route handlers; put Anthropic client and prompt builders in reusable modules when Day 14 says so, not before.

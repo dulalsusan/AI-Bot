@@ -1,0 +1,13 @@
+---
+description: Commit and push only when shipping a day; never force-push main
+alwaysApply: true
+---
+
+# Git and GitHub
+
+- Commit and push **only** when the user says ship, commit, push, or done for today. Use skill `github-push`.
+- Running `.\daily.ps1` is explicit authorization to commit and push that one planned day after checks pass.
+- Message format: `day-N: <why>` (example: `day-4: connect Anthropic non-streaming generate`).
+- Never `git push --force` (or `--force-with-lease`) to `main`/`master`. Never `--no-verify` / `--no-gpg-sign`.
+- Do not stage `.env`, key files, or `node_modules` / `venv`.
+- Private repo name: `ai-job-coach`. Create with `gh` only if `origin` is missing and the user asked to ship.

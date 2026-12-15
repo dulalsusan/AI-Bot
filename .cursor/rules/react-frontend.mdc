@@ -1,0 +1,12 @@
+---
+description: React UI stays thin and never holds API keys
+globs: frontend/**/*.{ts,tsx,js,jsx}
+alwaysApply: false
+---
+
+# React frontend
+
+- Until the playbook says otherwise, keep one screen: inputs, submit, output.
+- Call FastAPI only (`/api/...`). No Anthropic SDK in the browser.
+- Do not add `VITE_ANTHROPIC_API_KEY` or any browser-exposed secret.
+- Show loading, empty-input, and error states when Day 7+ applies; do not invent extra pages.

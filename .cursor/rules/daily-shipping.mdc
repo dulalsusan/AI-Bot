@@ -1,0 +1,12 @@
+---
+description: One goal per day, working tree, AI is assistant not architect
+alwaysApply: true
+---
+
+# Daily shipping
+
+- Implement **one** playbook day per session (30–90 minutes). Read [PROGRESS.md](PROGRESS.md) and only that day in [docs/day-playbook.md](docs/day-playbook.md).
+- Do not skip ahead, bundle a whole week, or add features not on today’s checklist.
+- End in a **working** state. Do not leave broken install/run.
+- You assist; the human owns data flow, validation, and core UX in [PRODUCT.md](PRODUCT.md). Do not redesign the product or swap the stack.
+- After the user asks to ship, follow skill `github-push` and update PROGRESS.md.
