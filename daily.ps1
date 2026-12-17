@@ -85,8 +85,13 @@ function Test-FastApiHealth {
 
 Push-Location $repoRoot
 try {
-    if (-not (Get-Command copilot -ErrorAction SilentlyContinue)) {
+    $copilotCommand = Get-Command copilot.cmd -ErrorAction SilentlyContinue
+    if (-not $copilotCommand) {
         throw "GitHub Copilot CLI is not installed or not on PATH. Install it and run 'copilot login' first."
+    }
+    $npmCommand = Get-Command npm.cmd -ErrorAction SilentlyContinue
+    if (-not $npmCommand) {
+        throw "npm.cmd is required to verify the React app."
     }
     if (-not (Test-Path (Join-Path $repoRoot ".git"))) {
         throw "This folder is not initialized as a Git repository."
@@ -148,7 +153,7 @@ Read AGENTS.md, PRODUCT.md, PROGRESS.md, and docs/day-playbook.md. Implement exa
         "--trust-folder",
         "-p", $prompt
     )
-    & copilot @copilotArguments
+    & $copilotCommand.Source @copilotArguments
     if ($LASTEXITCODE -ne 0) {
         throw "Copilot CLI did not complete successfully. No commit or push was made."
     }
@@ -198,21 +203,29 @@ Read AGENTS.md, PRODUCT.md, PROGRESS.md, and docs/day-playbook.md. Implement exa
     }
     Push-Location $frontendPath
     try {
-        if ($package.scripts.lint) {
-            Invoke-Checked "npm" @("run", "lint")
+        if (-not (Test-Path (Join-Path $frontendPath "node_modules"))) {
+            if (Test-Path (Join-Path $frontendPath "package-lock.json")) {
+                Invoke-Checked $npmCommand.Source @("ci")
+            }
+            else {
+                Invoke-Checked $npmCommand.Source @("install")
+            }
         }
-        Invoke-Checked "npm" @("run", "build")
+        if ($package.scripts.lint) {
+            Invoke-Checked $npmCommand.Source @("run", "lint")
+        }
+        Invoke-Checked $npmCommand.Source @("run", "build")
 
         $testScript = [string]$package.scripts.test
         if ($testScript -and $testScript -notmatch "no test specified") {
             if ($testScript -match "vitest") {
-                Invoke-Checked "npm" @("run", "test", "--", "--run")
+                Invoke-Checked $npmCommand.Source @("run", "test", "--", "--run")
             }
             elseif ($testScript -match "jest|react-scripts") {
                 $previousCi = $env:CI
                 $env:CI = "true"
                 try {
-                    Invoke-Checked "npm" @("run", "test", "--", "--watchAll=false")
+                    Invoke-Checked $npmCommand.Source @("run", "test", "--", "--watchAll=false")
                 }
                 finally {
                     $env:CI = $previousCi

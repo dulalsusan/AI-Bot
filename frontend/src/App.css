@@ -1,0 +1,10 @@
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 0.75rem;
+}
